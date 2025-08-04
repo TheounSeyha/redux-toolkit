@@ -1,16 +1,12 @@
 import { configureStore } from '@reduxjs/toolkit';
 import authReducer from '../features/auth/authSlice';
-import cartReducer from '../cart/cartSlice';
-import { productsApi } from '../features/api/productsApi';
-import { setupListeners } from '@reduxjs/toolkit/query';
+import { carApi } from '../features/auth/api/carApi';
 
 export const store = configureStore({
   reducer: {
     auth: authReducer,
-    cart: cartReducer,
-    [productsApi.reducerPath]: productsApi.reducer,
+    [carApi.reducerPath]: carApi.reducer,
   },
   middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware().concat(productsApi.middleware),
+    getDefaultMiddleware().concat(carApi.middleware),
 });
-setupListeners(store.dispatch);

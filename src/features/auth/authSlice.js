@@ -1,24 +1,27 @@
 import { createSlice } from '@reduxjs/toolkit';
+import secureStorage from '../../util/secureStorage';
 
 const initialState = {
+  token: secureStorage.getItem('token') || null,
   user: null,
-  isLoggedIn: false,
 };
 
 const authSlice = createSlice({
   name: 'auth',
   initialState,
   reducers: {
-    login(state, action) {
-      state.user = action.payload;
-      state.isLoggedIn = true;
+    setCredentials: (state, action) => {
+      state.token = action.payload.token;
+      state.user = action.payload.user;
+      secureStorage.setItem('token', action.payload.token);
     },
-    logout(state) {
+    logout: (state) => {
+      state.token = null;
       state.user = null;
-      state.isLoggedIn = false;
+      secureStorage.removeItem('token');
     },
   },
 });
 
-export const { login, logout } = authSlice.actions;
+export const { setCredentials, logout } = authSlice.actions;
 export default authSlice.reducer;
