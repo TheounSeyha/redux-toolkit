@@ -1,18 +1,28 @@
 const secureStorage = {
   setItem: (key, value) => {
     const encrypted = btoa(JSON.stringify(value));
+    console.log(`[secureStorage] Setting item: key=${key}, encryptedValue=${encrypted}`);
     localStorage.setItem(key, encrypted);
   },
   getItem: (key) => {
     const encrypted = localStorage.getItem(key);
-    if (!encrypted) return null;
+    if (!encrypted) {
+      console.log(`[secureStorage] No item found for key=${key}`);
+      return null;
+    }
     try {
-      return JSON.parse(atob(encrypted));
-    } catch {
+      const decrypted = JSON.parse(atob(encrypted));
+      console.log(`[secureStorage] Retrieved item: key=${key}, value=`, decrypted);
+      return decrypted;
+    } catch (error) {
+      console.log(`[secureStorage] Failed to parse item for key=${key}`, error);
       return null;
     }
   },
-  removeItem: (key) => localStorage.removeItem(key),
+  removeItem: (key) => {
+    console.log(`[secureStorage] Removing item with key=${key}`);
+    localStorage.removeItem(key);
+  },
 };
 
 export default secureStorage;
